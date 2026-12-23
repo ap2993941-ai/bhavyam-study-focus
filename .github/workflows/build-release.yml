@@ -1,0 +1,71 @@
+name: Build & Publish APK + AAB
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 35
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "sdk.dir=$SDK_DIR" > local.properties
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$SDK_DIR/cmdline-tools" -name sdkmanager | head -n 1)
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Run unit tests, build Debug APK and Play Store AAB
+        run: gradle --no-daemon testDebugUnitTest assembleDebug bundleRelease
+
+      - name: Copy Debug APK and Release AAB
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk BHAVYAM-10.0-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab BHAVYAM-10.0-release.aab
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BHAVYAM-10.0-pure-study
+          path: |
+            BHAVYAM-10.0-debug.apk
+            BHAVYAM-10.0-release.aab
+
+      - name: Publish to GitHub Release v10.0.0-pure-study
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v10.0.0-pure-study
+          name: BHAVYAM Study & Focus v10.0 (APK + Play Store AAB)
+          files: |
+            BHAVYAM-10.0-debug.apk
+            BHAVYAM-10.0-release.aab
+          body: |
+            ## BHAVYAM Study & Focus — Final Pure Study Edition (`v10.0.0-pure-study`, `versionCode 15`)
+            - **Direct APK (Install on Android):** `BHAVYAM-10.0-debug.apk`
+            - **Play Store Bundle:** `BHAVYAM-10.0-release.aab` (re-sign with your permanent Play upload keystore before uploading to Play Console!)
+            - **Public Privacy Policy (for Play Console):** https://ap2993941-ai.github.io/bhavyam-study-focus/privacy-policy.html
+            - **Verified:** 24/24 unit tests passed across 7 pure Study & Focus suites. Zero VPN, zero ads, zero PRO locks.

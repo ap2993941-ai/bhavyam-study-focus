@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BHAVYAM Study Focus</string>
+    <string name="accessibility_service_label">BHAVYAM Study Focus Blocker</string>
+    <string name="accessibility_service_description">Helps BHAVYAM Study Focus block distracting apps, Shorts/Reels/Spotlight, and distracting/adult websites locally on your device during study. Never reads passwords, OTPs, banking, or payment apps. Phone calls, emergency dialers, and Android Settings ALWAYS remain accessible. Zero screen data leaves your phone.</string>
+    <string name="notif_channel_alerts">BHAVYAM Study Alerts</string>
+</resources>
