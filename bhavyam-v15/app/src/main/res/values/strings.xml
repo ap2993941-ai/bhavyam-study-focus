@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bhavyam</string>
+    <string name="accessibility_desc">Bhavyam reads active app names, Shorts/Reels views, and browser URL bars strictly on-device to apply your self-set study blocks and 18+ filter. Calls, emergency dialers, and Android Settings stay open. Zero screen data leaves your phone.</string>
+</resources>

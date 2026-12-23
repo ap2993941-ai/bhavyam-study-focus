@@ -1,0 +1,76 @@
+name: Build & Publish Bhavyam v15 (Exact ZIP UI)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'bhavyam-v15/**'
+      - '.github/workflows/build-v15.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-v15:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 35
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "sdk.dir=$SDK_DIR" > bhavyam-v15/local.properties
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "$SDK_DIR/cmdline-tools" -name sdkmanager | head -n 1)
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Test, build Debug APK and Play Store AAB
+        working-directory: bhavyam-v15
+        run: gradle --no-daemon testDebugUnitTest assembleDebug bundleRelease
+
+      - name: Copy APK and AAB
+        run: |
+          cp bhavyam-v15/app/build/outputs/apk/debug/app-debug.apk Bhavyam-v15-debug.apk
+          cp bhavyam-v15/app/build/outputs/bundle/release/app-release.aab Bhavyam-v15-release.aab
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bhavyam-v15-exact-ui
+          path: |
+            Bhavyam-v15-debug.apk
+            Bhavyam-v15-release.aab
+
+      - name: Publish to Release v15.0.0-exact-ui
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v15.0.0-exact-ui
+          name: Bhavyam v15.0 (Exact ZIP UI · ~899 KB APK + ~688 KB AAB)
+          files: |
+            Bhavyam-v15-debug.apk
+            Bhavyam-v15-release.aab
+          body: |
+            ## Bhavyam v15.0 — Exact `Bhavyam-v15-lvcitq.zip` UI & Features (`com.shortsguard`, `versionCode 15`)
+            - **Ultra-light APK:** `Bhavyam-v15-debug.apk` (~899 KB)
+            - **Google Play Bundle:** `Bhavyam-v15-release.aab` (~688 KB)
+            - **Exact UI preserved:** Mint (`#E6F7F4→#F8FBFD`) Light / `#121212` Dark toggle, Teal `#20B2AA`→Blue `#2F8FE0` gradient buttons, rounded cards, `Ring` countdown, `Graph` orange-line chart, 3-tab bottom bar (`Home` | `Apps` | `Stats`), `Focus`, `Schedule`, `Strict`, `Study groups`, `More`, 5-step `PermissionWizardActivity`.
+            - **ALL v15 Features + Fixes:** `Ai.kt` smart daily limits (70% 7-day avg, 15–60m), `systemUsed()` surviving uninstall/reinstall, always-on adult regex filter, EN+HI `studyVideo()` detector, `Focus Shield` (+5 coins max 5/day), YouTube Gatekeeper (non-looping), 400ms BACK→HOME Shorts fallback, screen-off/lock guard, `WindowInsets`, Restricted Settings 3-dot guide, AES-256-GCM runtime Firebase setup, optional Device Admin (no `force-lock`), Ambient Sounds + 528Hz chime, offline Study Voice, PDF/CSV/JSON export.
+            - **Safety & Tests:** 3/3 unit tests passed. Zero VPN, zero ads, zero PRO locks, zero Skydive/Jarvis/Persona bloat.

@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "groups": {
+      "$g": {
+        ".read": "auth != null && $g.matches(/^[A-Z0-9]{8}$/) && data.child(auth.uid).exists()",
+        "$u": {
+          ".write": "auth != null && $g.matches(/^[A-Z0-9]{8}$/) && auth.uid === $u",
+          ".validate": "newData.hasChildren(['name', 'minutes', 'date', 'until']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 20 && newData.child('minutes').isNumber() && newData.child('minutes').val() >= 0 && newData.child('minutes').val() <= 1440 && newData.child('date').isString() && newData.child('date').val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.child('until').isNumber() && newData.child('until').val() >= 0 && (!newData.hasChild('streak') || (newData.child('streak').isNumber() && newData.child('streak').val() >= 0 && newData.child('streak').val() <= 3650)) && (!newData.hasChild('subject') || (newData.child('subject').isString() && newData.child('subject').val().length <= 32)) && (!newData.hasChild('level') || (newData.child('level').isNumber() && newData.child('level').val() >= 1 && newData.child('level').val() <= 1000))",
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

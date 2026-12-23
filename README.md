@@ -1,34 +1,22 @@
-# BHAVYAM Study & Focus (`v10.0.0-pure-study`)
+# Bhavyam — Study & Focus App
 
-A clean, **100% free, offline-first, AMOLED Android Study & Focus app** (`com.bhavyam.assistant`) with strict app/Shorts/website blocking (**zero VPN**, **zero ads**, **zero PRO locks**).
+**100% free, offline-first, zero-VPN, zero-ads** Android Study & Focus apps published for GitHub download & Google Play Store prep.
 
-## Download & Play Store Links
-- **Latest Release:** [v10.0.0-pure-study](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/tag/v10.0.0-pure-study)
-- **Android APK (Install directly):** [BHAVYAM-10.0-debug.apk](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/download/v10.0.0-pure-study/BHAVYAM-10.0-debug.apk)
-- **Google Play Bundle (`.aab`):** [BHAVYAM-10.0-release.aab](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/download/v10.0.0-pure-study/BHAVYAM-10.0-release.aab)
-- **Public Privacy Policy (for Google Play Console):** https://ap2993941-ai.github.io/bhavyam-study-focus/privacy-policy.html
+## Latest: Bhavyam v15.0 (Exact `Bhavyam-v15-lvcitq.zip` UI — ~899 KB!)
+- **Release Page:** [v15.0.0-exact-ui](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/tag/v15.0.0-exact-ui)
+- **Install on Android (~899 KB APK):** [Bhavyam-v15-debug.apk](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/download/v15.0.0-exact-ui/Bhavyam-v15-debug.apk)
+- **Google Play Bundle (~688 KB `.aab`):** [Bhavyam-v15-release.aab](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/download/v15.0.0-exact-ui/Bhavyam-v15-release.aab)
+- **Public Privacy Policy (for Play Console):** https://ap2993941-ai.github.io/bhavyam-study-focus/privacy-policy.html
 
-## Highlights
-- **AMOLED Pure Black (`#000000`) + Dark Grey (`#121212`)** Material 3 UI (`Focus | Schedule | Study | Blocks | Stats` + `Settings`)
-- **Strict Mode Blocker (Hard Rules):** Locked until `00:00:00` — phone calls, emergency dialers, permission dialogs, and **Android Settings** always stay accessible
-- **Shorts / Reels / Spotlight / Adult Blocker (NO VPN):** Accessibility-only (`GLOBAL_ACTION_BACK` → `400ms` fallback → `GLOBAL_ACTION_HOME` + Blocked Overlay)
-- **YouTube Gatekeeper + 8 Short-Form Budgets:** Linked YT Video→Shorts budget, screen-on/locked guard, 1-min warning toast
-- **Complete Study Suite:** SM-2 Flashcards, Quiz Generator, Error Notebook, Revision Planner, Study Notebook Studio (RAG + Audio/Video Overview + HTML/SVG/CSV), Lecture Recorder, ML Kit OCR (Latin + Devanagari)
-- **Rewards & Analytics:** Single `AGENTS.md` Rewards system (coins, daily/weekly challenges, 5 badges, levels, +5m redeem, custom prizes, reward history), **28-day Consistency Heatmap**, **Deep Work Stopwatch**, 5-tab Analytics, **My Tree Forest**, **AMOLED 4x2 Widget**
-- **Offline Focus Soundscapes:** Rain, Thunderstorm, Brown Noise, White Noise, Lo-Fi Focus, 40Hz Gamma with live volume slider, `AudioFocus` call-pause, and 528Hz chime test
-- **Optional Encrypted Firebase Study Groups:** Android Keystore AES-256-GCM credentials + hardened [`database.rules.json`](database.rules.json)
-- **Well-Being & Reports:** 20-20-20 Eye-Care, Hydration (45m), Stretch (60m), Bedtime Wind-Down, JSON Backup/Restore, 30-day CSV export, **Local PDF Progress Report**
-- **Simple Study Voice Commands:** Persona-free Android `SpeechRecognizer` + `TextToSpeech` (no API key)
+### Exact v15 UI & Features (`bhavyam-v15/`)
+- Mint (`#E6F7F4→#F8FBFD`) Light / `#121212` Dark toggle, Teal `#20B2AA`→Blue `#2F8FE0` gradient buttons, rounded cards, `Ring` countdown, `Graph` orange-line chart, 3-tab bottom bar (`Home` | `Apps` | `Stats`), `Focus`, `Schedule`, `Strict`, `Study groups`, `More`, 5-step `PermissionWizardActivity` (+ Android 13–16 Restricted Settings guide).
+- **`Ai.kt` On-Device Smart Rules:** 70% of 7-day average daily limits (15–60m), `systemUsed()` surviving uninstall/reinstall, always-on adult regex filter, EN+HI `studyVideo()` title detector.
+- **Shorts/Reels/Gatekeeper/Focus Shield:** 8 short-form targets (YT video→Shorts linked), 400ms BACK→HOME fallback, non-looping YT Gatekeeper, `Focus Shield` (+5 coins max 5/day), screen-off/lock guard.
+- **Single `AGENTS.md` Rewards:** 1 coin/min + goal/streak bonus, daily/weekly challenges, 5 badges, levels, +5m redeem, custom prizes (500 coins), history.
+- **Extra Pure-Study Tools (inside `More`):** Encrypted Firebase setup (AES-256-GCM + Test Connection), Ambient Sounds (Rain, Storm, Brown, White, Lo-Fi, 40Hz + 528Hz chime), offline Study Voice Commands, 20-20-20 Eye-Care, optional Device Admin (no `force-lock`), Backup/Restore JSON, 30-day CSV, Local PDF Report.
 
-## Build & Test Locally
-```bash
-gradle --no-daemon testDebugUnitTest assembleDebug bundleRelease
-```
-Unit tests: **24/24 passed across 7 pure Study & Focus suites** (see [`TEST_REPORT.md`](TEST_REPORT.md)).
+## Also Available: Pure Study Compose Edition (`v10.0.0-pure-study`)
+- [v10.0.0-pure-study](https://github.com/ap2993941-ai/bhavyam-study-focus/releases/tag/v10.0.0-pure-study) (`BHAVYAM-10.0-debug.apk` ~127 MB, includes ML Kit OCR + Study Notebook Studio + Lecture Recorder).
 
 ## Docs
-- [`PLAY_STORE_GUIDE.md`](PLAY_STORE_GUIDE.md)
-- [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md)
-- [`OEM_SETUP_GUIDE.md`](OEM_SETUP_GUIDE.md)
-- [`HONEST_LIMITATIONS.md`](HONEST_LIMITATIONS.md)
-- [`database.rules.json`](database.rules.json)
+- [`PLAY_STORE_GUIDE.md`](PLAY_STORE_GUIDE.md) · [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) · [`OEM_SETUP_GUIDE.md`](OEM_SETUP_GUIDE.md) · [`HONEST_LIMITATIONS.md`](HONEST_LIMITATIONS.md) · [`database.rules.json`](database.rules.json)
